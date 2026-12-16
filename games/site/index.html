@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games by Tim Weaver</title>
+<meta name="description" content="Browser games I built. Click and play, no download.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Games by Tim Weaver">
+<meta property="og:description" content="Browser games I built. Click and play, no download.">
+<meta property="og:url" content="https://games.timothylweaver.com/">
+<meta property="og:image" content="https://games.timothylweaver.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0f19'/%3E%3Cpath d='M24 18 L50 32 L24 46 Z' fill='%23ffb547'/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#0b0f19; --card:#141a29; --line:#252d42; --text:#e8ecf4; --muted:#9aa4bb; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  .wrap { max-width:880px; margin:0 auto; padding:56px 20px 40px; }
+  h1 { font-size:2.1rem; margin:0 0 6px; letter-spacing:-0.01em; }
+  .sub { color:var(--muted); margin:0 0 36px; }
+  .sub a { color:var(--text); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  .game { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+          display:flex; flex-direction:column; }
+  .art { height:150px; position:relative; }
+  .art.signal { background:
+      radial-gradient(circle at 70% 40%, #5ef2ff55 0 18%, transparent 40%),
+      radial-gradient(circle at 25% 75%, #ff4d6d40 0 8%, transparent 25%),
+      linear-gradient(160deg,#05080d,#0d1726); }
+  .art.signal::after { content:""; position:absolute; left:66%; top:22%; width:4px; height:58%;
+      background:#5ef2ff; box-shadow:0 0 18px #5ef2ff; border-radius:2px; }
+  .art.snow { background:
+      radial-gradient(circle at 30% 62%, #ffffff 0 13%, transparent 14%),
+      radial-gradient(circle at 30% 38%, #ffffff 0 9%, transparent 10%),
+      radial-gradient(circle at 78% 30%, #ffffff30 0 3%, transparent 4%),
+      radial-gradient(circle at 60% 20%, #ffffff30 0 2%, transparent 3%),
+      linear-gradient(180deg,#1b2a4a,#3b5a8a 70%,#dfe9f7 70%); }
+  .art.office { background:
+      repeating-linear-gradient(90deg, #ff3b3b00 0 46px, #ff3b3bcc 46px 48px),
+      linear-gradient(180deg,#3a2f26,#1d1712); }
+  .wip-h { margin:40px 0 14px; font-size:1.05rem; color:var(--muted); font-weight:600; }
+  .body { padding:18px 18px 20px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .body h2 { margin:0; font-size:1.25rem; }
+  .body p { margin:0; color:var(--muted); }
+  .tags { font-size:.85rem; color:var(--muted); }
+  .row { margin-top:auto; padding-top:10px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .play { background:#ffb547; color:#1a1200; font-weight:700; text-decoration:none;
+          padding:10px 18px; border-radius:9px; }
+  .play:hover { background:#ffc66e; }
+  .src { color:var(--muted); font-size:.92rem; }
+  .src:hover { color:var(--text); }
+  footer { margin-top:44px; color:var(--muted); font-size:.92rem; }
+  footer a { color:var(--text); margin-right:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Games I built</h1>
+  <p class="sub">These all run right in the browser. No download, no sign up. Made by <a href="https://timothylweaver.com">Tim Weaver</a>.</p>
+
+  <div class="grid">
+    <article class="game">
+      <div class="art signal" aria-hidden="true"></div>
+      <div class="body">
+        <h2>Signal Lost</h2>
+        <p>Top-down shooter. You're a field tech fixing dead radio towers in a dark valley while drone swarms hunt your flashlight.</p>
+        <p class="tags">Phaser 3, TypeScript, Vite. All art and sound made in code. Keyboard, gamepad or touch.</p>
+        <div class="row">
+          <a class="play" href="/signal-lost/">Play</a>
+          <a class="src" href="https://github.com/tlweave2/signal-lost">Source on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="game">
+      <div class="art snow" aria-hidden="true"></div>
+      <div class="body">
+        <h2>Snowball Siege</h2>
+        <p>Christmas lane defense. Catch falling snow, build snowmen and forts, and keep the neighborhood kids off your porch for seven days.</p>
+        <p class="tags">Godot 4.7, GDScript, 3D. Mouse, touch or gamepad. Big download, give it a few seconds to load.</p>
+        <div class="row">
+          <a class="play" href="/snowball-siege/">Play</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <h3 class="wip-h">Still working on</h3>
+  <div class="grid">
+    <article class="game">
+      <div class="art office" aria-hidden="true"></div>
+      <div class="body">
+        <h2>Orientation Day</h2>
+        <p>A Dragon's Lair style comedy. You're the new hire at an evil company, every hallway is a hazard, and HR files your deaths as safety violations. One room so far.</p>
+        <p class="tags">Plain JavaScript video player that runs off one scene file. Clips are placeholders.</p>
+        <div class="row">
+          <a class="play" href="/orientation-day/">Try it</a>
+          <a class="src" href="https://github.com/tlweave2/game">Source on GitHub</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <a href="https://timothylweaver.com">timothylweaver.com</a>
+    <a href="https://www.linkedin.com/in/timweaversoftware/">LinkedIn</a>
+    <a href="https://github.com/tlweave2">GitHub</a>
+  </footer>
+</div>
+</body>
+</html>
