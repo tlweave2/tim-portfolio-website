@@ -55,7 +55,7 @@ An offline-first progressive web app for wildlife researchers running capture-ma
 
 ### Freelance web work
 
-Websites and tech work for clients, including the City of Manteca.
+Jane Media Services, Jan 2026 – present. Coordinated the City of Manteca website move to CivicPlus and kept the pages to ADA and WCAG 2.1 AA. Also works on the Downtown Manteca and Make It Manteca sites.
 
 ## Skills
 
