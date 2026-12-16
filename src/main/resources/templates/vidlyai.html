@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidlyAI tools, by Timothy Weaver</title>
+    <meta name="description" content="The tools inside VidlyAI, a video app Timothy Weaver built and runs on his own: reels from phone clips, flip books, video flip books and photo videos.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://timothylweaver.com/vidlyai">
+    <meta property="og:title" content="VidlyAI tools, by Timothy Weaver">
+    <meta property="og:description" content="What each VidlyAI tool does, where to try it, and the part that was hardest to build.">
+    <meta name="twitter:card" content="summary">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --paper: #ffffff;
+            --ink:   #000000;
+            --quiet: #5c5c5c;
+            --rule:  #d6d6d6;
+            --link:  #1438c8;
+            --dates: 9.5rem;
+        }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 1.0625rem;
+            line-height: 1.6;
+        }
+
+        a { color: var(--link); text-underline-offset: 0.15em; }
+        a:hover { text-decoration-thickness: 2px; }
+        a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+        .page {
+            max-width: 47rem;
+            margin-left: max(1.25rem, 11vw);
+            margin-right: 1.25rem;
+            padding: 2.5rem 0 4rem;
+        }
+
+        /* top line: name and the four places a visitor might go */
+        .top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem 2rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 2px solid var(--ink);
+        }
+
+        .top h1 {
+            font-size: 1.0625rem;
+            font-weight: 800;
+            letter-spacing: -0.005em;
+        }
+
+        .top ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; }
+
+        /* the opening statement is the largest type on the page */
+        .lead {
+            font-size: clamp(1.5rem, 1.05rem + 2vw, 2.125rem);
+            line-height: 1.25;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            margin: 3rem 0 1.5rem;
+            max-width: 22em;
+        }
+
+        .lead a { color: inherit; text-decoration-color: var(--link); text-decoration-thickness: 2px; }
+
+        .intro { max-width: 37.5rem; }
+        .intro p + p { margin-top: 0.9rem; }
+
+        h2 {
+            font-size: 1.0625rem;
+            font-weight: 800;
+            margin-top: 4rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        /* dates in the left column, the thing itself on the right */
+        .entry {
+            display: grid;
+            grid-template-columns: var(--dates) 1fr;
+            column-gap: 1.5rem;
+            padding: 1.6rem 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .when { color: var(--quiet); font-size: 0.9375rem; padding-top: 0.12rem; }
+
+        .entry h3 { font-size: 1.1875rem; font-weight: 800; line-height: 1.3; }
+        .entry h3 a { color: inherit; }
+        .role { color: var(--quiet); font-size: 0.9375rem; margin-bottom: 0.7rem; }
+        .entry p + p { margin-top: 0.8rem; }
+        .entry .stack { color: var(--quiet); font-size: 0.9375rem; }
+
+        .contact { margin-top: 1.4rem; }
+        .contact li { list-style: none; padding: 0.15rem 0; }
+
+        footer { margin-top: 4rem; color: var(--quiet); font-size: 0.9375rem; }
+
+        @media (max-width: 640px) {
+            .page { padding-top: 1.5rem; margin-left: 1.25rem; }
+            .lead { margin-top: 2.25rem; }
+            .entry { grid-template-columns: 1fr; padding: 1.3rem 0; }
+            .when { padding-top: 0; margin-bottom: 0.2rem; }
+        }
+
+        .tool-media { margin: 0.4rem 0 1rem; }
+        .tool-media video { width: 100%; max-width: 18rem; border: 1px solid var(--rule); background: #000; display: block; }
+        .hard { margin-top: 0.8rem; }
+        .hard strong { font-weight: 600; }
+        .back { margin-top: 2.5rem; }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <header class="top">
+        <h1><a href="/" style="color: inherit; text-decoration: none;">Timothy Weaver</a></h1>
+        <nav aria-label="Sections">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="https://vidlyai.com">VidlyAI</a></li>
+                <li><a href="/timothy_weaver_resume.pdf">Résumé</a></li>
+                <li><a href="mailto:tlweave2@asu.edu">Email</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <p class="lead">The tools inside <a href="https://vidlyai.com">VidlyAI</a>, what each one does, and the part that was hardest to build.</p>
+
+        <div class="intro">
+            <p>I built VidlyAI on my own: a Spring Boot API, a React site, a Python video worker and a PostgreSQL database. Every tool below runs on it. The flip book tools can be tried without an account at <a href="https://vidlyai.com/try">vidlyai.com/try</a>. The others need an account, because they call paid services.</p>
+        </div>
+
+        <h2 id="tools">Tools</h2>
+
+        <article class="entry">
+            <div class="when">Reels</div>
+            <div>
+                <h3>Reels from phone clips</h3>
+                <p class="role">Account needed &middot; <a href="https://vidlyai.com">vidlyai.com</a></p>
+                <div class="tool-media">
+                    <video controls muted playsinline preload="none"
+                           poster="https://pub-e3068e1ac1dc446f8b68a4d3d48d60cd.r2.dev/user-2/reels/6/thumbs/c4_clip4.jpg"
+                           src="https://pub-e3068e1ac1dc446f8b68a4d3d48d60cd.r2.dev/user-2/reels/6/reel.mp4"
+                           aria-label="A reel VidlyAI made from raw phone clips"></video>
+                </div>
+                <p>You upload raw clips and get back a captioned vertical reel. A Python worker transcribes the audio with faster-whisper, tracks faces with OpenCV and works out who is speaking. Claude returns an edit decision list, and FFmpeg renders it.</p>
+                <p class="hard"><strong>The hard part:</strong> a model's edit list can point at moments that don't exist, so every cut is checked against the source clips before anything renders. Because the reel is stored as that list, changing an edit re-renders without transcribing again or calling the model again.</p>
+            </div>
+        </article>
+
+        <article class="entry">
+            <div class="when">Flip book</div>
+            <div>
+                <h3>Flip book</h3>
+                <p class="role">No account needed &middot; <a href="https://vidlyai.com/try">Try it</a></p>
+                <!-- Add a screenshot of a finished flip book here. -->
+                <p>Turn photos or a PDF into a page-turning book you can share with a link or embed on another site.</p>
+                <p class="hard"><strong>The hard part:</strong> the cost of a PDF depends on how many pages it has, which isn't known until the server opens and renders it. So the charge is settled after the pages are rendered, for the exact page count.</p>
+            </div>
+        </article>
+
+        <article class="entry">
+            <div class="when">Video flip book</div>
+            <div>
+                <h3>Video flip book</h3>
+                <p class="role">No account needed &middot; <a href="https://vidlyai.com/try">Try it</a></p>
+                <!-- Add a short clip of a page turn here. -->
+                <p>Turn a finished flip book into a video, with a page-turn between pages, an optional title card, gentle zoom and music, in vertical, wide or square.</p>
+                <p class="hard"><strong>The hard part:</strong> FFmpeg has no page-turn transition, so I wrote one as a custom expression for its crossfade filter, with a shadow along the fold.</p>
+            </div>
+        </article>
+
+        <article class="entry">
+            <div class="when">Photo video</div>
+            <div>
+                <h3>Photo video</h3>
+                <p class="role">Account needed &middot; <a href="https://vidlyai.com">vidlyai.com</a></p>
+                <!-- Add a short clip of a photo video here. -->
+                <p>Upload a few photos and get back a narrated video where each photo moves. One model describes each photo, another animates it, and a voice reads a narration built from the descriptions.</p>
+                <p class="hard"><strong>The hard part:</strong> one video chains several paid AI calls, and any of them can fail partway through. You're only charged when the whole video finishes, and a failure tells you plainly what went wrong.</p>
+            </div>
+        </article>
+
+        <article class="entry">
+            <div class="when">Try page</div>
+            <div>
+                <h3>The no-account demo</h3>
+                <p class="role"><a href="https://vidlyai.com/try">vidlyai.com/try</a></p>
+                <p>Anyone can make a flip book and turn it into a video without signing up. Demo books are deleted after a day.</p>
+                <p class="hard"><strong>The hard part:</strong> a public upload form is an open door. Each visitor and each day has a limit, uploads are capped by size before they're read, and every photo is decoded and saved again, which drops its location data and other hidden details.</p>
+            </div>
+        </article>
+
+        <p class="back"><a href="/">Back to the main page</a></p>
+    </main>
+
+    <footer>© 2026 Timothy Weaver</footer>
+
+</div>
+</body>
+</html>

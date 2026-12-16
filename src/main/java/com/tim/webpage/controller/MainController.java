@@ -15,6 +15,11 @@ public class MainController {
         return "home";
     }
 
+    @GetMapping("/vidlyai")
+    public String vidlyai() {
+        return "vidlyai";
+    }
+
     @GetMapping("/resume")
     public String resume() {
         return "redirect:/timothy_weaver_resume.pdf";
