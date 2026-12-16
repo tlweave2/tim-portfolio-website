@@ -34,6 +34,7 @@ An AI video editor that turns raw phone clips into captioned vertical reels. Abo
 - **Reliability:** the API and worker communicate through a PostgreSQL job queue (FOR UPDATE SKIP LOCKED) with worker heartbeats and stale-job recovery. A reconciler fails stalled jobs and refunds the user's credit exactly once.
 - **Deploys:** GitHub Actions, gated on 331 engine tests, with automatic rollback.
 - **Audio:** RNNoise neural denoising raised the voice-to-background gap from 14.5 dB to 20.4 dB on a speech-in-crowd test clip.
+- **Render time:** after testers said a 2-minute video took about 9 minutes to render, he reworked the pipeline to get it under 3.
 - **Earlier feature:** an AI story feature produced more than 10,000 videos before it was removed.
 - **Stack:** Java, Spring Boot, PostgreSQL, React, Capacitor, Python, faster-whisper, OpenCV, FFmpeg, Claude API.
 
@@ -42,6 +43,7 @@ An AI video editor that turns raw phone clips into captioned vertical reels. Abo
 A live multi-tenant event calendar that a city or community group can embed on its own website.
 
 - **AI flyer scanning:** upload a photo of an event flyer, Claude reads it, and the event form is pre-filled for a person to review.
+- **First outside customer:** Connecting Clarkston, a community site with no prior connection to Tim, found Eventful, signed up on its own, and runs its community calendar on it.
 - **Spam protection:** public submissions use a honeypot field, signed form tokens, rate limits, and an admin moderation queue.
 - **Stack:** Next.js 16, TypeScript, PostgreSQL with Prisma, NextAuth v5, Claude API.
 
