@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Timothy Weaver</title>
-    <meta name="description" content="Timothy Weaver is a software engineer who built and runs VidlyAI and Eventful, two live products with real users. Open to entry level software, AI and forward deployed engineering roles.">
+    <meta name="description" content="Things Timothy Weaver built: VidlyAI and Eventful, two live products with real users, plus a handful of games you can play in the browser. Open to entry level software, AI and forward deployed engineering roles.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://timothylweaver.com/">
     <meta property="og:title" content="Timothy Weaver, software engineer">
-    <meta property="og:description" content="I built and run VidlyAI and Eventful on my own. M.S. in Computer Science at Arizona State, and I can start now.">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:description" content="Two live products and a handful of browser games, all built by me. M.S. in Computer Science at Arizona State, and I can start now.">
+    <meta property="og:image" content="https://timothylweaver.com/img/work/vidlyai.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
@@ -21,11 +22,11 @@
             --ink:   #000000;
             --quiet: #5c5c5c;
             --rule:  #d6d6d6;
+            --soft:  #f4f4f2;
             --link:  #1438c8;
-            --dates: 9.5rem;
         }
 
-        html { -webkit-text-size-adjust: 100%; }
+        html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
         body {
             font-family: 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif;
@@ -38,15 +39,15 @@
         a { color: var(--link); text-underline-offset: 0.15em; }
         a:hover { text-decoration-thickness: 2px; }
         a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+        img { display: block; max-width: 100%; height: auto; }
 
         .page {
-            max-width: 47rem;
-            margin-left: max(1.25rem, 11vw);
-            margin-right: 1.25rem;
-            padding: 2.5rem 0 4rem;
+            max-width: 68rem;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
         }
 
-        /* top line: name and the four places a visitor might go */
+        /* top line: name and where a visitor might go */
         .top {
             display: flex;
             flex-wrap: wrap;
@@ -56,65 +57,152 @@
             padding-bottom: 0.9rem;
             border-bottom: 2px solid var(--ink);
         }
-
-        .top h1 {
-            font-size: 1.0625rem;
-            font-weight: 800;
-            letter-spacing: -0.005em;
-        }
-
+        .top h1 { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.005em; }
         .top ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; }
 
-        /* the opening statement is the largest type on the page */
         .lead {
-            font-size: clamp(1.5rem, 1.05rem + 2vw, 2.125rem);
-            line-height: 1.25;
-            font-weight: 600;
-            letter-spacing: -0.015em;
-            margin: 3rem 0 1.5rem;
-            max-width: 22em;
+            font-size: clamp(1.6rem, 1.05rem + 2.4vw, 2.6rem);
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 3rem 0 1.25rem;
+            max-width: 20em;
         }
+        .intro { max-width: 40rem; color: #222; }
+        .intro p + p { margin-top: 0.8rem; }
 
-        .lead a { color: inherit; text-decoration-color: var(--link); text-decoration-thickness: 2px; }
-
-        .intro { max-width: 37.5rem; }
-        .intro p + p { margin-top: 0.9rem; }
+        .buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.55rem 1.05rem;
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            color: var(--ink);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            text-decoration: none;
+            line-height: 1.3;
+        }
+        .btn:hover { background: var(--ink); color: var(--paper); }
+        .btn.solid { background: var(--ink); color: var(--paper); }
+        .btn.solid:hover { background: #333; border-color: #333; }
 
         h2 {
-            font-size: 1.0625rem;
+            font-size: 1.375rem;
             font-weight: 800;
-            margin-top: 4rem;
+            letter-spacing: -0.01em;
+            margin-top: 4.5rem;
             padding-bottom: 0.6rem;
             border-bottom: 1px solid var(--rule);
         }
+        .section-note { color: var(--quiet); margin-top: 0.6rem; max-width: 40rem; }
 
-        /* dates in the left column, the thing itself on the right */
-        .entry {
+        /* live products: picture on one side, the story on the other */
+        .product {
             display: grid;
-            grid-template-columns: var(--dates) 1fr;
-            column-gap: 1.5rem;
-            padding: 1.6rem 0;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: 2rem;
+            align-items: start;
+            padding: 2.25rem 0;
             border-bottom: 1px solid var(--rule);
         }
+        .shot {
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--soft);
+            aspect-ratio: 16 / 10;
+        }
+        .shot img { width: 100%; height: 100%; object-fit: cover; }
+        a.shot { display: block; }
+        a.shot:hover { border-color: var(--ink); }
 
-        .when { color: var(--quiet); font-size: 0.9375rem; padding-top: 0.12rem; }
+        .product h3 { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+        .product h3 a { color: inherit; text-decoration: none; }
+        .product h3 a:hover { text-decoration: underline; }
+        .meta { color: var(--quiet); font-size: 0.9375rem; margin: 0.25rem 0 0.9rem; }
+        .product p + p { margin-top: 0.75rem; }
+        .stack { color: var(--quiet); font-size: 0.9375rem; }
+        .product .buttons { margin-top: 1.1rem; }
 
-        .entry h3 { font-size: 1.1875rem; font-weight: 800; line-height: 1.3; }
-        .entry h3 a { color: inherit; }
-        .role { color: var(--quiet); font-size: 0.9375rem; margin-bottom: 0.7rem; }
-        .entry p + p { margin-top: 0.8rem; }
-        .entry .stack { color: var(--quiet); font-size: 0.9375rem; }
+        /* games: a grid of cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.75rem;
+        }
+        .card { display: flex; flex-direction: column; }
+        .card .shot { margin-bottom: 0.9rem; }
+        .card h3 { font-size: 1.125rem; font-weight: 800; line-height: 1.3; }
+        .card h3 a { color: inherit; text-decoration: none; }
+        .card h3 a:hover { text-decoration: underline; }
+        .card p { font-size: 0.96875rem; margin-top: 0.35rem; }
+        .card .stack { margin-top: 0.4rem; font-size: 0.875rem; }
+        .card .buttons { margin-top: auto; padding-top: 0.9rem; }
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--quiet);
+            border: 1px solid var(--rule);
+            border-radius: 99px;
+            padding: 0.05rem 0.5rem;
+            margin-left: 0.35rem;
+            vertical-align: 0.15em;
+        }
+        /* Late Again has no screenshot yet, so it gets a drawn tile */
+        .art-late {
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(circle at 74% 42%, #fff7e6 0 15%, #ffc66e 15% 19%, transparent 20%),
+                linear-gradient(180deg, #6b5a4a 0 62%, #2b2b30 62% 80%, #b9b2a6 80%);
+        }
 
-        .contact { margin-top: 1.4rem; }
-        .contact li { list-style: none; padding: 0.15rem 0; }
+        /* smaller stuff, one block each */
+        .list { list-style: none; margin-top: 0.5rem; }
+        .list li { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+        .list h3 { font-size: 1.0625rem; font-weight: 800; }
+        .list .meta { margin: 0.1rem 0 0.4rem; }
 
-        footer { margin-top: 4rem; color: var(--quiet); font-size: 0.9375rem; }
+        /* background: four short blocks */
+        .past {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.75rem;
+        }
+        .past div { border-top: 3px solid var(--ink); padding-top: 0.8rem; }
+        .past h3 { font-size: 1rem; font-weight: 800; line-height: 1.3; }
+        .past p { font-size: 0.9375rem; margin-top: 0.4rem; color: #222; }
 
-        @media (max-width: 640px) {
-            .page { padding-top: 1.5rem; margin-left: 1.25rem; }
+        .resume {
+            margin-top: 4.5rem;
+            background: var(--soft);
+            border-radius: 10px;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 2rem;
+        }
+        .resume h2 { margin-top: 0; border: 0; padding: 0; }
+        .resume p { margin-top: 0.6rem; }
+        .contact { list-style: none; }
+        .contact li { padding: 0.15rem 0; }
+
+        footer { margin-top: 3rem; color: var(--quiet); font-size: 0.9375rem; }
+
+        @media (max-width: 860px) {
+            .product { grid-template-columns: 1fr; gap: 1.25rem; }
+            .past { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .resume { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 560px) {
+            .page { padding: 1.5rem 1.25rem 3rem; }
             .lead { margin-top: 2.25rem; }
-            .entry { grid-template-columns: 1fr; padding: 1.3rem 0; }
-            .when { padding-top: 0; margin-bottom: 0.2rem; }
+            h2 { margin-top: 3.5rem; }
+            .past { grid-template-columns: 1fr; }
+            .resume { padding: 1.5rem; }
         }
     </style>
     <link rel="alternate" type="text/markdown" href="/tim.md" title="Timothy Weaver résumé (Markdown)">
@@ -126,9 +214,9 @@
         <h1>Timothy Weaver</h1>
         <nav aria-label="Sections">
             <ul>
-                <li><a href="#work">Work</a></li>
+                <li><a href="#products">Products</a></li>
                 <li><a href="#games">Games</a></li>
-                <li><a href="#education">Education</a></li>
+                <li><a href="#background">Background</a></li>
                 <li><a href="/timothy_weaver_resume.pdf">Résumé</a></li>
                 <li><a href="mailto:tlweave2@asu.edu">Email</a></li>
             </ul>
@@ -136,104 +224,165 @@
     </header>
 
     <main>
-        <p class="lead">I'm a software engineer finishing my M.S. in Computer Science at Arizona State (expected March 2027), and I can start now.</p>
+        <p class="lead">I build software and put it out there for people to use. Here's what I've made.</p>
 
         <div class="intro">
-            <p>Alongside school, I built and launched two products on my own. <a href="https://vidlyai.com">VidlyAI</a> turns raw phone clips into captioned, edited reels, and about 3,000 people have signed up. <a href="https://useventful.com">Eventful</a> is an event calendar that cities and community groups can embed on their sites. Snap a photo of a flyer and Claude fills in the event.</p>
-            <p>I work mainly in Java and Spring Boot, TypeScript and React, and Python, on PostgreSQL.</p>
-            <p>I am looking for entry level software, AI and forward deployed engineering roles, and early startups where I can own the product.</p>
-            <p>Before software, I spent almost 30 years in work I could own completely. In the Army, I was the first soldier to score 100% in biomedical equipment training, which earned me an assignment to Walter Reed. At Stanford, I was a clinical engineer on an infant nitric oxide delivery system, and I later ran clinical engineering at Mount Zion as its only engineer. Then I opened a motorcycle shop with no formal training and ran it for 17 years.</p>
-            <p>I'm open to relocating. <a href="mailto:tlweave2@asu.edu">Email me →</a></p>
+            <p>Two live products with real users, and a handful of games you can play right in your browser. I built all of it myself.</p>
+            <p>I'm finishing my M.S. in Computer Science at Arizona State (expected March 2027) and I can start now. I'm looking for entry level software, AI and forward deployed engineering roles, or an early startup where I can own the product. Open to relocating.</p>
         </div>
 
-        <h2 id="work">Work</h2>
+        <div class="buttons">
+            <a class="btn solid" href="mailto:tlweave2@asu.edu">Email me</a>
+            <a class="btn" href="/timothy_weaver_resume.pdf">Résumé (PDF)</a>
+            <a class="btn" href="https://github.com/tlweave2">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/timweaversoftware/">LinkedIn</a>
+        </div>
 
-        <article class="entry">
-            <div class="when">Oct 2024 to now</div>
+        <h2 id="products">Live products</h2>
+
+        <article class="product">
+            <a class="shot" href="https://vidlyai.com" aria-label="Open VidlyAI">
+                <img src="/img/work/vidlyai.jpg" width="960" height="600" alt="VidlyAI home page: talk to your camera, we cut the reel">
+            </a>
             <div>
                 <h3><a href="https://vidlyai.com">VidlyAI</a></h3>
-                <p class="role">Sole developer</p>
-                <p>A video editor for clips shot on a phone. You upload raw clips and get back a captioned vertical reel.</p>
-                <p>A Python worker transcribes the audio with faster-whisper, tracks faces with OpenCV, and estimates who is speaking from mouth movement and a voice fingerprint. Claude then returns an edit decision list, which is checked against the source clips before FFmpeg renders it.</p>
-                <p>Each reel is stored as that edit list, so changing an edit re-renders the video without transcribing it again or calling the model again.</p>
-                <p>The API and the worker talk through a PostgreSQL job queue. Deploys go through GitHub Actions and only run if the 331 engine tests pass.</p>
+                <p class="meta">Sole developer · Oct 2024 to now · about 3,000 sign ups</p>
+                <p>You upload raw clips from your phone and get back a captioned vertical reel.</p>
+                <p>A Python worker transcribes the audio with faster-whisper, tracks faces with OpenCV, and works out who is talking from mouth movement and a voice fingerprint. Claude hands back an edit list, which gets checked against the clips before FFmpeg renders it.</p>
+                <p>Each reel is saved as that edit list, so changing an edit just re-renders. No new transcribe, no new model call. Deploys only go out if the 331 engine tests pass.</p>
                 <p class="stack">Spring Boot, PostgreSQL, React, Capacitor for iOS and Android, Python, faster-whisper, OpenCV, FFmpeg, Claude API</p>
+                <div class="buttons">
+                    <a class="btn solid" href="https://vidlyai.com">Open VidlyAI</a>
+                </div>
             </div>
         </article>
 
-        <article class="entry">
-            <div class="when">Jan 2026 to now</div>
+        <article class="product">
+            <a class="shot" href="https://useventful.com" aria-label="Open Eventful">
+                <img src="/img/work/eventful.jpg" width="960" height="600" alt="Eventful home page with a sample week of community events" loading="lazy">
+            </a>
             <div>
                 <h3><a href="https://useventful.com">Eventful</a></h3>
-                <p class="role">Sole developer</p>
-                <p>A multi-tenant event calendar that a city or community group can embed on its own site.</p>
-                <p>Adding an event usually means retyping a flyer. Here you upload a photo of the flyer, Claude reads it, and the event listing is filled in for you to check.</p>
-                <p>The first outside customer was Connecting Clarkston, a community site that found Eventful and signed up on its own. It runs its community calendar on it.</p>
+                <p class="meta">Sole developer · Jan 2026 to now</p>
+                <p>An event calendar a city or community group can put on its own website.</p>
+                <p>Adding an event usually means retyping a flyer. Here you snap a photo of the flyer, Claude reads it, and the listing gets filled in for you to check.</p>
+                <p>The first outside customer was Connecting Clarkston, a community site that found Eventful and signed up on its own. Their community calendar runs on it.</p>
                 <p class="stack">Next.js 16, TypeScript, PostgreSQL with Prisma, NextAuth v5, Claude API</p>
-            </div>
-        </article>
-
-        <article class="entry">
-            <div class="when">Jan 2026 to now</div>
-            <div>
-                <h3>Jane Media Services</h3>
-                <p class="role">Freelance web work</p>
-                <p>I coordinated the City of Manteca website move to CivicPlus and kept the pages to ADA and WCAG 2.1 AA. I also work on the Downtown Manteca and Make It Manteca sites.</p>
-            </div>
-        </article>
-
-        <article class="entry">
-            <div class="when">Jun 2024 to May 2025</div>
-            <div>
-                <h3>Field Day</h3>
-                <p class="role">Software engineer, ASU capstone, team of five</p>
-                <p>An offline-first web app for wildlife researchers running capture-mark-recapture studies in places with no signal. The project was sponsored by an ASU biology professor.</p>
-                <p class="stack">React, Vite, Tailwind, Firebase and Firestore</p>
+                <div class="buttons">
+                    <a class="btn solid" href="https://useventful.com">Open Eventful</a>
+                    <a class="btn" href="https://useventful.com/api/demo">Try the demo</a>
+                </div>
             </div>
         </article>
 
         <h2 id="games">Games</h2>
+        <p class="section-note">Side projects. They all run in the browser, no download or sign up. <a href="https://games.timothylweaver.com">See them all on the games page</a>.</p>
 
-        <article class="entry">
-            <div class="when">Dec 2026</div>
-            <div>
-                <h3><a href="https://games.timothylweaver.com">Games I built</a></h3>
-                <p class="role">Side projects, playable in the browser</p>
-                <p><a href="https://games.timothylweaver.com/signal-lost/">Signal Lost</a> is a top-down shooter where you fix radio towers in a dark valley while drones hunt your flashlight. Phaser and TypeScript, with every sprite and sound made in code.</p>
-                <p><a href="https://games.timothylweaver.com/snowball-siege/">Snowball Siege</a> is a Christmas lane defense game made in Godot. Keep the neighborhood kids off your porch for the seventeen days to Christmas.</p>
-                <p><a href="https://games.timothylweaver.com/orientation-day/">Orientation Day</a> is a Dragon's Lair style comedy about your first day at an evil company. It's still a work in progress.</p>
-            </div>
-        </article>
+        <div class="grid">
+            <article class="card">
+                <a class="shot" href="https://games.timothylweaver.com/signal-lost/" aria-label="Play Signal Lost">
+                    <img src="/img/work/signal-lost.jpg" width="960" height="600" alt="Signal Lost title screen" loading="lazy">
+                </a>
+                <h3><a href="https://games.timothylweaver.com/signal-lost/">Signal Lost</a></h3>
+                <p>Top-down shooter. Fix dead radio towers in a dark valley while drones hunt your flashlight.</p>
+                <p class="stack">Phaser, TypeScript. Every sprite and sound made in code.</p>
+                <div class="buttons">
+                    <a class="btn solid" href="https://games.timothylweaver.com/signal-lost/">Play</a>
+                    <a class="btn" href="https://github.com/tlweave2/signal-lost">Code</a>
+                </div>
+            </article>
 
-        <h2 id="education">Education</h2>
+            <article class="card">
+                <a class="shot" href="https://games.timothylweaver.com/snowball-siege/" aria-label="Play Snowball Siege">
+                    <img src="/img/work/snowball-siege.jpg" width="960" height="600" alt="Snowball Siege title screen with a snowy yard" loading="lazy">
+                </a>
+                <h3><a href="https://games.timothylweaver.com/snowball-siege/">Snowball Siege</a></h3>
+                <p>Christmas lane defense. Keep the neighborhood kids off your porch for the seventeen days to Christmas.</p>
+                <p class="stack">Godot, GDScript, 3D. Big download, give it a few seconds.</p>
+                <div class="buttons">
+                    <a class="btn solid" href="https://games.timothylweaver.com/snowball-siege/">Play</a>
+                </div>
+            </article>
 
-        <article class="entry">
-            <div class="when">Expected Mar 2027</div>
-            <div>
-                <h3>Master of Computer Science</h3>
-                <p class="role">Arizona State University, GPA 3.79</p>
-                <p>Artificial Intelligence, Statistical Machine Learning, Data Mining, Foundations of Algorithms, Distributed and Multiprocess Operating Systems, Software Security, Information Assurance and Security.</p>
-            </div>
-        </article>
+            <article class="card">
+                <a class="shot" href="https://games.timothylweaver.com/orientation-day/" aria-label="Try Orientation Day">
+                    <img src="/img/work/orientation-day.jpg" width="960" height="600" alt="Orientation Day start screen" loading="lazy">
+                </a>
+                <h3><a href="https://games.timothylweaver.com/orientation-day/">Orientation Day</a> <span class="tag">In progress</span></h3>
+                <p>A Dragon's Lair style comedy about your first day at an evil company. One room so far.</p>
+                <p class="stack">Plain JavaScript video player that runs off one scene file.</p>
+                <div class="buttons">
+                    <a class="btn solid" href="https://games.timothylweaver.com/orientation-day/">Try it</a>
+                    <a class="btn" href="https://github.com/tlweave2/game">Code</a>
+                </div>
+            </article>
 
-        <article class="entry">
-            <div class="when">May 2025</div>
-            <div>
-                <h3>B.S. Software Engineering</h3>
-                <p class="role">Arizona State University, summa cum laude, GPA 3.83</p>
-                <p>Data Structures and Algorithms, Foundations of Machine Learning, Database Management, Web-Based Applications, Mobile Systems, Secure Software Engineering.</p>
-            </div>
-        </article>
+            <article class="card">
+                <a class="shot" href="https://games.timothylweaver.com/late-again/" aria-label="Try Late Again">
+                    <div class="art-late" role="img" aria-label="Drawing of a sunny street"></div>
+                </a>
+                <h3><a href="https://games.timothylweaver.com/late-again/">Late Again</a> <span class="tag">In progress</span></h3>
+                <p>3D commute game. It's 8:30 and you need to be at your desk by 9. Get across town however you can.</p>
+                <p class="stack">Unity 6, C#. Keyboard and mouse.</p>
+                <div class="buttons">
+                    <a class="btn solid" href="https://games.timothylweaver.com/late-again/">Try it</a>
+                </div>
+            </article>
+        </div>
 
-        <h2 id="contact">Contact</h2>
-        <ul class="contact">
-            <li><a href="mailto:tlweave2@asu.edu">tlweave2@asu.edu</a></li>
-            <li><a href="https://www.linkedin.com/in/timweaversoftware/">LinkedIn</a></li>
-            <li><a href="https://github.com/tlweave2">GitHub</a></li>
-            <li><a href="https://games.timothylweaver.com">Games</a></li>
-            <li><a href="/timothy_weaver_resume.pdf">Résumé (PDF)</a></li>
-            <li><a href="/tim.md">Résumé for AI tools (Markdown)</a></li>
+        <h2 id="other">Other work</h2>
+        <ul class="list">
+            <li>
+                <h3>Jane Media Services</h3>
+                <p class="meta">Freelance web work · Jan 2026 to now</p>
+                <p>I coordinated the City of Manteca website move to CivicPlus and kept the pages to ADA and WCAG 2.1 AA. I also work on the Downtown Manteca and Make It Manteca sites.</p>
+            </li>
+            <li>
+                <h3>Field Day</h3>
+                <p class="meta">ASU capstone, team of five · Jun 2024 to May 2025</p>
+                <p>An offline-first web app for wildlife researchers doing capture-mark-recapture studies out where there's no signal. Sponsored by an ASU biology professor.</p>
+                <p class="stack">React, Vite, Tailwind, Firebase and Firestore</p>
+            </li>
         </ul>
+
+        <h2 id="background">Before software</h2>
+        <p class="section-note">I spent almost 30 years in work I could own start to finish before I went back to school for this.</p>
+
+        <div class="past">
+            <div>
+                <h3>U.S. Army</h3>
+                <p>First soldier to score 100% in biomedical equipment training, which got me assigned to Walter Reed.</p>
+            </div>
+            <div>
+                <h3>Clinical engineering</h3>
+                <p>At Stanford I worked on an infant nitric oxide delivery system. Later I ran clinical engineering at Mount Zion as its only engineer.</p>
+            </div>
+            <div>
+                <h3>Motorcycle shop</h3>
+                <p>Opened it with no formal training and ran it for 17 years.</p>
+            </div>
+            <div>
+                <h3>Arizona State</h3>
+                <p>B.S. Software Engineering, summa cum laude, 3.83 (May 2025). M.S. Computer Science, 3.79, expected March 2027.</p>
+            </div>
+        </div>
+
+        <section class="resume" id="contact" aria-labelledby="resume-h">
+            <div>
+                <h2 id="resume-h">Résumé and contact</h2>
+                <p>Want the usual version? The PDF has the full rundown. I work mainly in Java and Spring Boot, TypeScript and React, and Python, on PostgreSQL.</p>
+                <div class="buttons">
+                    <a class="btn solid" href="/timothy_weaver_resume.pdf">Download résumé (PDF)</a>
+                </div>
+            </div>
+            <ul class="contact">
+                <li><a href="mailto:tlweave2@asu.edu">tlweave2@asu.edu</a></li>
+                <li><a href="https://www.linkedin.com/in/timweaversoftware/">LinkedIn</a></li>
+                <li><a href="https://github.com/tlweave2">GitHub</a></li>
+                <li><a href="https://games.timothylweaver.com">Games</a></li>
+                <li><a href="/tim.md">Résumé for AI tools (Markdown)</a></li>
+            </ul>
+        </section>
     </main>
 
     <footer>© 2026 Timothy Weaver</footer>
