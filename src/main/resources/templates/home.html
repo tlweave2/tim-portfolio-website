@@ -123,6 +123,8 @@
         .meta { color: var(--quiet); font-size: 0.9375rem; margin: 0.25rem 0 0.9rem; }
         .product p + p { margin-top: 0.75rem; }
         .stack { color: var(--quiet); font-size: 0.9375rem; }
+        .tools { font-size: 0.9375rem; margin-top: 0.6rem; }
+        .tools .note { color: var(--quiet); }
         .product .buttons { margin-top: 1.1rem; }
 
         /* games: a grid of cards */
@@ -251,8 +253,10 @@
                 <p>A Python worker transcribes the audio with faster-whisper, tracks faces with OpenCV, and works out who is talking from mouth movement and a voice fingerprint. Claude hands back an edit list, which gets checked against the clips before FFmpeg renders it.</p>
                 <p>Each reel is saved as that edit list, so changing an edit just re-renders. No new transcribe, no new model call. Deploys only go out if the 331 engine tests pass.</p>
                 <p class="stack">Spring Boot, PostgreSQL, React, Capacitor for iOS and Android, Python, faster-whisper, OpenCV, FFmpeg, Claude API</p>
+                <p class="tools">Tools: <a href="https://vidlyai.com/editor?type=reel">Reels</a> · <a href="https://vidlyai.com/editor?type=reel&amp;mode=shop">Product video</a> · <a href="https://vidlyai.com/editor?type=photo-video">Photo video</a> · <a href="https://vidlyai.com/editor?type=ai-video">AI video</a> · <a href="https://vidlyai.com/editor?type=flipbook">Flip book</a> <span class="note">(needs a Google sign in)</span></p>
                 <div class="buttons">
                     <a class="btn solid" href="https://vidlyai.com">Open VidlyAI</a>
+                    <a class="btn" href="https://vidlyai.com/try">Try a flip book, no sign up</a>
                 </div>
             </div>
         </article>
