@@ -26,4 +26,5 @@ Both use the **Dockerfile** build pack. Branch: `claude/games-hub` until it's me
 The `games/site` folder holds built copies of each game. To refresh one, rebuild it and copy the output in:
 - Signal Lost: `npm ci && npm run build` in `tlweave2/signal-lost`, copy `dist/` to `games/site/signal-lost/`.
 - Snowball Siege: Godot 4.7 `--headless --export-release "Web" build/web/index.html` in `tlweave2/snowball-fight`, copy `build/web/` to `games/site/snowball-siege/`.
+- Late Again: GitHub Actions builds it in `tlweave2/biggame` (branch `claude/web-hosting`) into `web/build/`; copy that folder to `games/site/late-again/`.
 - Orientation Day: copy `index.html engine.js music.js scenes.json default_badge.jpg audio/` and the clips named in `scenes.json` from `tlweave2/game`.
